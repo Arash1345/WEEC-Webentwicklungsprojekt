@@ -1,0 +1,179 @@
+// Das Menü bleibt ohne JavaScript sichtbar. Nur auf kleinen Displays wird es einklappbar.
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector("#site-nav");
+const compactNav = window.matchMedia("(max-width: 42rem)");
+
+function setMenuOpen(open) {
+  navToggle.setAttribute("aria-expanded", String(open));
+  siteNav.hidden = compactNav.matches && !open;
+}
+
+function updateNavigation() {
+  const focusIsInNav = siteNav.contains(document.activeElement);
+  navToggle.hidden = !compactNav.matches;
+  setMenuOpen(compactNav.matches && focusIsInNav);
+}
+
+navToggle.addEventListener("click", () => {
+  setMenuOpen(navToggle.getAttribute("aria-expanded") === "false");
+});
+
+document.querySelector(".site-header").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    navToggle.focus();
+  }
+});
+
+compactNav.addEventListener("change", updateNavigation);
+updateNavigation();
+
+// Der aktuelle Schritt ist der Textblock, dessen Mitte der Bildmitte am nächsten liegt.
+const sequence = document.querySelector("[data-coffee-sequence]");
+
+if (sequence) {
+  const visual = sequence.querySelector(".coffee-visual");
+  const frames = sequence.querySelector(".coffee-frames");
+  const images = [...frames.querySelectorAll("img")];
+  const stepNav = sequence.querySelector(".coffee-nav");
+  const links = [...stepNav.querySelectorAll("a")];
+  const steps = [...sequence.querySelectorAll(".coffee-steps article")];
+  let activeStep = 0;
+  let updatePending = false;
+
+  function showStep(index) {
+    if (index === activeStep) return;
+
+    images[activeStep].classList.remove("is-current");
+    images[activeStep].setAttribute("aria-hidden", "true");
+    links[activeStep].removeAttribute("aria-current");
+
+    images[index].classList.add("is-current");
+    images[index].removeAttribute("aria-hidden");
+    links[index].setAttribute("aria-current", "step");
+    activeStep = index;
+  }
+
+  function getReadingLine() {
+    const stickyTop = parseFloat(getComputedStyle(visual).top);
+    return stickyTop + frames.offsetHeight / 2;
+  }
+
+  function getStepCenter(step) {
+    const bounds = step.getBoundingClientRect();
+    return bounds.top + bounds.height / 2;
+  }
+
+  function updateStepFromScroll() {
+    updatePending = false;
+    const readingLine = getReadingLine();
+    let closestStep = 0;
+    let shortestDistance = Infinity;
+
+    steps.forEach((step, index) => {
+      const distance = Math.abs(getStepCenter(step) - readingLine);
+      if (distance < shortestDistance) {
+        closestStep = index;
+        shortestDistance = distance;
+      }
+    });
+
+    showStep(closestStep);
+  }
+
+  // Scrollereignisse werden gesammelt, damit die Position nur einmal pro Bild berechnet wird.
+  function scheduleStepUpdate() {
+    if (updatePending) return;
+
+    updatePending = true;
+    requestAnimationFrame(updateStepFromScroll);
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      const step = steps[index];
+      const distance = getStepCenter(step) - getReadingLine();
+      step.focus({ preventScroll: true });
+      window.scrollBy({ top: distance, behavior: "instant" });
+      showStep(index);
+    });
+  });
+
+  stepNav.hidden = false;
+  window.addEventListener("scroll", scheduleStepUpdate, { passive: true });
+  window.addEventListener("resize", scheduleStepUpdate);
+  window.addEventListener("load", scheduleStepUpdate);
+  scheduleStepUpdate();
+}
+
+// Ohne Dialog-Unterstützung bleiben die Bildlinks als normale Links bedienbar.
+const lightbox = document.querySelector(".lightbox");
+const gallery = [...document.querySelectorAll("[data-gallery]")];
+
+if (lightbox && typeof lightbox.showModal === "function" && gallery.length > 0) {
+  const photo = lightbox.querySelector("img");
+  const caption = lightbox.querySelector("figcaption");
+  const counter = lightbox.querySelector("[data-gallery-count]");
+  let photoIndex = 0;
+  let opener;
+
+  function showPhoto(index) {
+    photoIndex = (index + gallery.length) % gallery.length;
+    const thumbnail = gallery[photoIndex].querySelector("img");
+
+    photo.src = gallery[photoIndex].href;
+    photo.alt = thumbnail.alt;
+    caption.textContent = thumbnail.closest("article").querySelector("h3").textContent;
+    counter.textContent = `${photoIndex + 1} of ${gallery.length}`;
+  }
+
+  gallery.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      opener = link;
+      showPhoto(index);
+      lightbox.showModal();
+    });
+  });
+
+  lightbox.querySelector("[data-gallery-prev]").addEventListener("click", () => {
+    showPhoto(photoIndex - 1);
+  });
+
+  lightbox.querySelector("[data-gallery-next]").addEventListener("click", () => {
+    showPhoto(photoIndex + 1);
+  });
+
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const direction = event.key === "ArrowLeft" ? -1 : 1;
+      showPhoto(photoIndex + direction);
+    }
+  });
+
+  lightbox.addEventListener("close", () => opener.focus());
+}
+
+// Einmaliger Einblendeffekt. Die Inhalte bleiben auch ohne diesen Effekt sichtbar.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  });
+
+  document.querySelectorAll(".section-heading, .editorial-heading").forEach((heading) => {
+    observer.observe(heading);
+  });
+}
