@@ -33,6 +33,7 @@ h1, h2, h3 {
   font-weight: 400;
   line-height: 1.03;
   letter-spacing: -.045em;
+  overflow-wrap: anywhere;
 }
 h1 { font-size: clamp(3rem, 7vw, 7.5rem); }
 h2 { font-size: clamp(2.5rem, 5.2vw, 5.25rem); }
@@ -60,6 +61,7 @@ em { color: var(--olive-ink); }
   transform: translateY(-180%);
 }
 .skip-link:focus { transform: none; }
+.skip-link:focus-visible { outline-color: var(--espresso); }
 
 /* Navigation und wiederverwendbare Links */
 .site-header { border-bottom: 1px solid var(--line); }
@@ -220,6 +222,7 @@ em { color: var(--olive-ink); }
 }
 .coffee-nav a:hover { background: var(--olive-ink); }
 .coffee-nav a[aria-current="step"] { background: var(--sand); color: var(--espresso); }
+.coffee-nav a:focus-visible { z-index: 1; outline-color: var(--cream); }
 .coffee-nav a::after {
   content: "";
   position: absolute;
@@ -574,9 +577,6 @@ em { color: var(--olive-ink); }
   .menu-intro, .menu-entries { grid-template-columns: 1fr; }
 }
 
-.placeholder { padding-block: var(--section); }
-.placeholder p:not(.eyebrow) { margin-block: 1rem 1.5rem; }
-
 .lightbox {
   width: min(94vw, 56rem);
   max-height: 94vh;
@@ -633,7 +633,7 @@ em { color: var(--olive-ink); }
     gap: .85rem;
   }
   .coffee-nav { grid-template-columns: repeat(2, 1fr); }
-  .coffee-steps h3 { letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .coffee-steps h3 { letter-spacing: -.035em; }
   .beans-intro img { max-height: 21rem; }
   .bean-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .location-grid article:last-child { margin-top: 0; }

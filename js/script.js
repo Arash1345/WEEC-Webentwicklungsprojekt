@@ -10,8 +10,12 @@ function setMenuOpen(open) {
 
 function updateNavigation() {
   const focusIsInNav = siteNav.contains(document.activeElement);
+  const focusIsOnToggle = document.activeElement === navToggle;
   navToggle.hidden = !compactNav.matches;
   setMenuOpen(compactNav.matches && focusIsInNav);
+  if (!compactNav.matches && focusIsOnToggle) {
+    siteNav.querySelector('[aria-current="page"]').focus();
+  }
 }
 
 navToggle.addEventListener("click", () => {
@@ -96,7 +100,6 @@ if (sequence) {
       event.preventDefault();
       const step = steps[index];
       const distance = getStepCenter(step) - getReadingLine();
-      step.focus({ preventScroll: true });
       window.scrollBy({ top: distance, behavior: "instant" });
       showStep(index);
     });

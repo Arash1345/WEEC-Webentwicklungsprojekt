@@ -6,6 +6,7 @@
   <meta name="description" content="FOUR BEANS. Specialty coffee, matcha and brunch in Penzing and Leopoldstadt, Vienna.">
   <title>Specialty Coffee in Vienna | FOUR BEANS. Vienna</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -105,10 +106,10 @@
             <img src="images/coffee-step-latte.webp" width="738" height="1230" loading="lazy" alt="A finished latte with a leaf pattern fills the fourth cup" aria-hidden="true">
           </div>
           <nav class="coffee-nav" aria-label="Coffee preparation steps" hidden>
-            <a href="#the-bean" aria-label="01 – The Bean" aria-current="step">01</a>
-            <a href="#the-grind" aria-label="02 – The Grind">02</a>
-            <a href="#the-extraction" aria-label="03 – The Extraction">03</a>
-            <a href="#the-final-touch" aria-label="04 – The Final Touch">04</a>
+            <a href="#the-bean" aria-label="01 – The Bean" aria-controls="the-bean" aria-current="step">01</a>
+            <a href="#the-grind" aria-label="02 – The Grind" aria-controls="the-grind">02</a>
+            <a href="#the-extraction" aria-label="03 – The Extraction" aria-controls="the-extraction">03</a>
+            <a href="#the-final-touch" aria-label="04 – The Final Touch" aria-controls="the-final-touch">04</a>
           </nav>
         </div>
         <div class="coffee-steps">
@@ -215,7 +216,7 @@
 <dialog class="lightbox" aria-label="Photo gallery">
   <form method="dialog"><button type="submit">Close</button></form>
   <figure>
-    <img src="images/iced-banana-matcha.webp" alt="">
+    <img src="images/iced-banana-matcha.webp" loading="lazy" alt="">
     <figcaption></figcaption>
   </figure>
   <div class="lightbox-controls">
@@ -226,7 +227,7 @@
 </dialog>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <a class="brand" href="index.html"><img src="images/logo.webp" width="242" height="52" alt="FOUR BEANS. home"></a>
+    <a class="brand" href="index.html"><img src="images/logo.webp" width="242" height="52" loading="lazy" alt="FOUR BEANS. home"></a>
     <p>Specialty coffee in Penzing &amp; Leopoldstadt, Vienna.</p>
     <a href="https://www.instagram.com/fourbeans.coffee/" target="_blank" rel="noopener noreferrer">Instagram Penzing</a>
     <a href="https://www.instagram.com/fourbeans.leopoldstadt/" target="_blank" rel="noopener noreferrer">Instagram Leopoldstadt</a>
