@@ -1,5 +1,7 @@
 # FOUR BEANS. – WEEC-Webentwicklungsprojekt
 
+**[Live-Website ansehen](https://arash1345.github.io/WEEC-Webentwicklungsprojekt/)**
+
 Webentwicklungsprojekt für die Lehrveranstaltung WEEC an der FH des BFI Wien.
 
 ## 1. Projektbeschreibung
@@ -101,7 +103,9 @@ Alle Seiten verwenden semantische Bereiche, eine Überschriftenhierarchie, aussa
 
 ## 8. Deployment
 
-Die Veröffentlichung steht noch aus. Das [GitHub-Repository](https://github.com/Arash1345/WEEC-Webentwicklungsprojekt) enthält die Projektdateien.
+Die Website wurde erfolgreich über GitHub Pages aus dem Branch `main` und dem Root-Verzeichnis `/(root)` veröffentlicht. Die Live-Website wurde nach der Bereitstellung manuell im Browser geöffnet. Die Projektdateien liegen im [GitHub-Repository](https://github.com/Arash1345/WEEC-Webentwicklungsprojekt).
+
+Die Veröffentlichungsquelle wurde wie folgt eingerichtet.
 
 1. Auf GitHub das Repository öffnen und prüfen, ob der gewünschte Projektstand auf `main` liegt.
 2. Unter **Settings → Pages** bei **Build and deployment** die Veröffentlichungsquelle **Deploy from a branch** auswählen.
