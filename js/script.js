@@ -241,3 +241,108 @@ if (locationStatuses.length > 0) {
   updateLocationStatuses();
   window.setInterval(updateLocationStatuses, 60_000);
 }
+
+const enquiryForm = document.querySelector("#enquiry-form");
+
+if (enquiryForm) {
+  const enquiryType = enquiryForm.elements.namedItem("type");
+  const eventFields = enquiryForm.querySelector(".enquiry-event");
+  const eventDate = enquiryForm.elements.namedItem("eventDate");
+  const enquiryStatus = enquiryForm.querySelector(".enquiry-status");
+  const fields = [...enquiryForm.querySelectorAll("[aria-describedby]")];
+  const viennaCalendar = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Vienna",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  });
+  const requiredMessages = {
+    name: "Enter your full name.",
+    email: "Enter your email address.",
+    type: "Select a type of enquiry.",
+    message: "Enter a message."
+  };
+
+  function getViennaDate() {
+    const parts = viennaCalendar.formatToParts(new Date());
+    const year = parts.find((part) => part.type === "year").value;
+    const month = parts.find((part) => part.type === "month").value;
+    const day = parts.find((part) => part.type === "day").value;
+    return `${year}-${month}-${day}`;
+  }
+
+  function showFieldError(field, error) {
+    document.getElementById(field.getAttribute("aria-describedby")).textContent = error;
+    if (error) {
+      field.setAttribute("aria-invalid", "true");
+    } else {
+      field.removeAttribute("aria-invalid");
+    }
+  }
+
+  // Nur Optionen mit data-event aktivieren die beiden optionalen Eventfelder.
+  function updateEventFields() {
+    const isEvent = enquiryType.selectedOptions[0]?.hasAttribute("data-event") ?? false;
+    eventFields.hidden = !isEvent;
+    eventFields.disabled = !isEvent;
+    eventDate.min = getViennaDate();
+
+    if (!isEvent) {
+      fields.filter((field) => eventFields.contains(field)).forEach((field) => {
+        showFieldError(field, "");
+      });
+    }
+  }
+
+  // Die Browserprüfung für E-Mail und Zahl wird durch eigene Meldungen ergänzt.
+  function getFieldError(field) {
+    if (field.required && !field.value.trim()) return requiredMessages[field.name];
+    if (field.type === "email" && field.validity.typeMismatch) {
+      return "Enter a valid email address.";
+    }
+    if (field.type === "date") {
+      if (field.validity.badInput) return "Enter a valid event date.";
+      if (field.validity.rangeUnderflow) return "Choose today or a future date.";
+    }
+    if (field.type === "number" && (
+      field.validity.badInput || field.validity.rangeUnderflow || field.validity.stepMismatch
+    )) {
+      return "Enter a whole number of guests greater than zero.";
+    }
+    return "";
+  }
+
+  enquiryType.addEventListener("change", updateEventFields);
+  enquiryForm.addEventListener("input", (event) => {
+    enquiryStatus.textContent = "";
+    const field = event.target;
+    if (fields.includes(field) && field.hasAttribute("aria-invalid")) {
+      eventDate.min = getViennaDate();
+      showFieldError(field, getFieldError(field));
+    }
+  });
+
+  enquiryForm.addEventListener("submit", (event) => {
+    // Das Demo-Formular prüft nur im Browser und sendet keine Daten.
+    event.preventDefault();
+    eventDate.min = getViennaDate();
+    let firstInvalidField;
+
+    fields.forEach((field) => {
+      if (field.matches(":disabled")) return;
+      const error = getFieldError(field);
+      showFieldError(field, error);
+      if (error && !firstInvalidField) firstInvalidField = field;
+    });
+
+    if (firstInvalidField) {
+      enquiryStatus.textContent = "";
+      firstInvalidField.focus();
+    } else {
+      enquiryStatus.textContent = "Your entries are valid. No message has been sent.";
+    }
+  });
+
+  updateEventFields();
+  enquiryForm.hidden = false;
+}

@@ -351,6 +351,87 @@ em { color: var(--olive-ink); }
   }
 }
 
+/* Kontakt und Catering nutzen dieselben Schriften und Farben wie die übrigen Seiten. */
+.contact-intro { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.contact-intro h1 { max-width: 16ch; }
+.contact-intro .hero-subtitle { max-width: 54ch; margin-bottom: 0; }
+.event-catering {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background: var(--espresso);
+  color: var(--cream);
+}
+.event-catering .editorial-heading { align-items: center; }
+.event-catering h2 { color: var(--cream); }
+.event-catering em, .event-catering .eyebrow { color: var(--sand); }
+.event-catering .editorial-heading p:not(.eyebrow) { max-width: 49ch; }
+.event-catering h2 + p { margin-top: 1rem; }
+.event-catering p + p { margin-top: .75rem; }
+.event-catering .button {
+  margin-top: 1.25rem;
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--espresso);
+}
+.event-catering .button:hover { background: var(--sand); }
+.event-catering .button:focus-visible { outline-color: var(--cream); }
+.event-capacity {
+  border-top: 1px solid var(--olive);
+  padding-top: 1rem;
+}
+.event-capacity-number {
+  color: var(--sand);
+  font: 400 clamp(3.75rem, 9vw, 8rem)/1 var(--serif);
+  letter-spacing: -.05em;
+}
+
+.contact-enquiry { max-width: 68rem; scroll-margin-top: 1rem; }
+.contact-enquiry .section-heading > p { color: var(--olive-ink); }
+.enquiry-form, .enquiry-field { display: grid; gap: .5rem; }
+.enquiry-form { gap: 1.25rem; }
+.enquiry-fields, .contact-location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem clamp(1.25rem, 4vw, 3rem);
+}
+.enquiry-field label, .enquiry-event legend { font-weight: 650; }
+.enquiry-field label span { font-weight: 400; color: var(--olive-ink); }
+.enquiry-field input, .enquiry-field select, .enquiry-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--olive-ink);
+  border-radius: 0;
+  padding: .6rem .75rem;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+}
+.enquiry-field textarea { resize: vertical; }
+.enquiry-field [aria-invalid="true"] { border-color: #8d392f; }
+.field-error { color: #8d392f; font-size: .9375rem; }
+.field-error:empty { display: none; }
+.enquiry-event {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: .85rem;
+}
+.enquiry-event legend { padding-inline: .35rem; }
+.enquiry-status:not(:empty) {
+  border-left: 2px solid var(--olive-ink);
+  padding: .5rem .85rem;
+  background: var(--sand);
+}
+.contact-locations { padding-block: clamp(2.5rem, 6vw, 5rem); background: var(--sand); }
+.contact-location-grid article { border-top: 1px solid var(--line); padding-top: 1rem; }
+.contact-location-grid address { margin-top: .5rem; font-style: normal; }
+.contact-hours { margin-top: 1.5rem; }
+
+@media (max-width: 42rem) {
+  .enquiry-fields, .contact-location-grid { grid-template-columns: 1fr; }
+}
+
 /* Eigene Bildproportionen und Abstände für die Markenseite. */
 .story-hero {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact &amp; Events at FOUR BEANS. Vienna.">
+  <meta name="description" content="Contact FOUR BEANS. in Vienna and learn about our mobile specialty coffee service for events.">
   <title>Contact &amp; Events | FOUR BEANS. Vienna</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -23,11 +23,119 @@
     </nav>
   </div>
 </header>
-<main class="wrap placeholder" id="main" tabindex="-1">
-  <p class="eyebrow">Page in development</p>
-  <h1>Contact &amp; Events</h1>
-  <p>This page will be added in a later project phase.</p>
-  <a class="button" href="index.html">Back to Home</a>
+<main class="contact-page" id="main" tabindex="-1">
+  <header class="wrap contact-intro">
+    <p class="eyebrow">LET'S GET IN TOUCH</p>
+    <h1>Good coffee brings <em>people together.</em></h1>
+    <p class="hero-subtitle">Whether you're planning an event or simply have a question, we'd love to hear from you.</p>
+  </header>
+
+  <section class="event-catering" aria-labelledby="catering-title">
+    <div class="wrap editorial-heading">
+      <div>
+        <p class="eyebrow">Coffee Catering &amp; Coffeebike</p>
+        <h2 id="catering-title">Bringing FOUR BEANS. <em>to you.</em></h2>
+        <p>Our professional baristas bring a mobile coffee service to corporate events, private celebrations, weddings, pop-ups and brand events. We prepare specialty coffee and other drinks fresh on site.</p>
+        <p>Tell us what you’re planning so we can discuss the coffee service for your event.</p>
+        <a class="button" href="#enquiry">Enquire about your event</a>
+      </div>
+      <div class="event-capacity">
+        <p class="event-capacity-number">70–80</p>
+        <p>Approximate coffees per hour, per barista. Two baristas can be available when needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-space contact-enquiry" id="enquiry" tabindex="-1" aria-labelledby="enquiry-title">
+    <div class="section-heading">
+      <h2 id="enquiry-title">Make an enquiry.</h2>
+      <p id="enquiry-demo">This is a demo form. You can check your entries, but no message will be sent.</p>
+    </div>
+    <noscript><p>Enable JavaScript to try the demo form.</p></noscript>
+    <form class="enquiry-form" id="enquiry-form" method="post" aria-describedby="enquiry-demo" novalidate hidden>
+      <div class="enquiry-fields">
+        <div class="enquiry-field">
+          <label for="enquiry-name">Full name</label>
+          <input id="enquiry-name" name="name" autocomplete="name" required aria-describedby="enquiry-name-error">
+          <p class="field-error" id="enquiry-name-error"></p>
+        </div>
+        <div class="enquiry-field">
+          <label for="enquiry-email">Email address</label>
+          <input id="enquiry-email" name="email" type="email" autocomplete="email" required aria-describedby="enquiry-email-error">
+          <p class="field-error" id="enquiry-email-error"></p>
+        </div>
+        <div class="enquiry-field">
+          <label for="enquiry-phone">Phone number <span>(optional)</span></label>
+          <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="enquiry-field">
+          <label for="enquiry-type">Type of enquiry</label>
+          <select id="enquiry-type" name="type" required aria-describedby="enquiry-type-error">
+            <option value="">Select a type of enquiry</option>
+            <option value="general">General enquiry</option>
+            <option value="catering" data-event>Coffee catering</option>
+            <option value="wedding" data-event>Wedding</option>
+            <option value="corporate" data-event>Corporate event</option>
+            <option value="private" data-event>Private event</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="field-error" id="enquiry-type-error"></p>
+        </div>
+      </div>
+
+      <fieldset class="enquiry-event enquiry-fields" hidden disabled>
+        <legend>Event details</legend>
+        <div class="enquiry-field">
+          <label for="enquiry-date">Event date <span>(optional)</span></label>
+          <input id="enquiry-date" name="eventDate" type="date" aria-describedby="enquiry-date-error">
+          <p class="field-error" id="enquiry-date-error"></p>
+        </div>
+        <div class="enquiry-field">
+          <label for="enquiry-guests">Estimated number of guests <span>(optional)</span></label>
+          <input id="enquiry-guests" name="guests" type="number" min="1" step="1" aria-describedby="enquiry-guests-error">
+          <p class="field-error" id="enquiry-guests-error"></p>
+        </div>
+      </fieldset>
+
+      <div class="enquiry-field">
+        <label for="enquiry-message">Message</label>
+        <textarea id="enquiry-message" name="message" rows="5" required aria-describedby="enquiry-message-error"></textarea>
+        <p class="field-error" id="enquiry-message-error"></p>
+      </div>
+      <div class="actions">
+        <button class="button" type="submit">Check enquiry</button>
+      </div>
+      <p class="enquiry-status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="contact-locations" aria-labelledby="contact-locations-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="contact-locations-title">Find us in Vienna.</h2>
+        <a class="button button-outline" href="locations.html">Discover our locations</a>
+      </div>
+      <div class="contact-location-grid">
+        <article>
+          <h3>FOUR BEANS. Penzing</h3>
+          <address>Nisselgasse 16a, 1140 Vienna</address>
+          <a class="text-link" href="https://www.instagram.com/fourbeans.coffee/" target="_blank" rel="noopener noreferrer">Instagram Penzing</a>
+        </article>
+        <article>
+          <h3>FOUR BEANS. Leopoldstadt</h3>
+          <address>Wolfgang-Schmälzl-Gasse 14, 1020 Vienna</address>
+          <a class="text-link" href="https://www.instagram.com/fourbeans.leopoldstadt/" target="_blank" rel="noopener noreferrer">Instagram Leopoldstadt</a>
+        </article>
+      </div>
+      <div class="location-hours contact-hours">
+        <h3>Opening hours at both locations</h3>
+        <dl>
+          <div><dt>Monday – Friday</dt><dd><time datetime="08:00">08:00</time> – <time datetime="18:00">18:00</time></dd></div>
+          <div><dt>Saturday – Sunday</dt><dd><time datetime="09:00">09:00</time> – <time datetime="18:00">18:00</time></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
