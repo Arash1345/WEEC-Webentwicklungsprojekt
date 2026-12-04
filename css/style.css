@@ -290,6 +290,53 @@ em { color: var(--olive-ink); }
 }
 .back-top:hover { background: var(--sand); }
 
+/* Eigene Bildproportionen und Abstände für die Markenseite. */
+.story-hero {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+.story-hero h1 { max-width: 10ch; }
+.story-hero .hero-subtitle { max-width: 32ch; margin-bottom: 0; }
+.story-hero-photo img { width: 100%; }
+.story-beans { margin-bottom: 0; }
+.story-bean-copy { grid-template-columns: 1fr; }
+.story-roasts {
+  max-width: 28rem;
+  margin: 1rem 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.story-roasts div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: .6rem;
+}
+.story-roasts dt { font-weight: 650; }
+.story-roasts dd { margin: 0; color: var(--olive-ink); }
+.story-visit {
+  margin-block: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  background: var(--espresso);
+  color: var(--cream);
+}
+.story-visit .section-heading { align-items: center; margin-bottom: 0; }
+.story-visit h2 { color: var(--cream); }
+.story-visit em { color: var(--sand); }
+.story-visit p { margin-top: .75rem; }
+.story-visit .actions { justify-self: end; }
+.story-visit .button { border-color: var(--cream); background: var(--cream); color: var(--espresso); }
+.story-visit .button-outline { background: transparent; color: var(--cream); }
+.story-visit .button:hover { background: var(--sand); color: var(--espresso); }
+.story-visit .button:focus-visible { outline-color: var(--cream); }
+
+@media (max-width: 52rem) {
+  .story-hero { grid-template-columns: 1fr; }
+  .story-visit .section-heading { grid-template-columns: 1fr; }
+  .story-visit .actions { justify-self: start; }
+}
+
 /* Die Speisekarte verwendet dieselben Farben und Schriften wie die Startseite. */
 .menu-page { padding-block: clamp(2.5rem, 6vw, 6rem) var(--section); }
 .menu-intro {
