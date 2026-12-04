@@ -177,3 +177,34 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     observer.observe(heading);
   });
 }
+
+// Jede Schaltfläche und jede Kategorie haben einen passenden data-category-Wert.
+// Ohne JavaScript bleiben alle Speisen sichtbar und die Filterschaltflächen ausgeblendet.
+const menuFilters = document.querySelector(".menu-filters");
+
+if (menuFilters) {
+  const filterButtons = menuFilters.querySelectorAll("button[data-category]");
+  const menuCategories = document.querySelectorAll(".menu-category[data-category]");
+  const menuStatus = document.querySelector(".menu-status");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedCategory = button.dataset.category;
+      const showAll = selectedCategory === "all";
+
+      menuCategories.forEach((category) => {
+        category.hidden = !showAll && category.dataset.category !== selectedCategory;
+      });
+
+      filterButtons.forEach((filter) => {
+        filter.setAttribute("aria-pressed", String(filter === button));
+      });
+
+      menuStatus.textContent = showAll
+        ? "Showing all menu categories."
+        : `Showing ${button.textContent.trim()}.`;
+    });
+  });
+
+  menuFilters.hidden = false;
+}
