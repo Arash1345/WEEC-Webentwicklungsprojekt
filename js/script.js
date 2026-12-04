@@ -208,3 +208,36 @@ if (menuFilters) {
 
   menuFilters.hidden = false;
 }
+
+const locationStatuses = document.querySelectorAll("[data-location-status]");
+
+if (locationStatuses.length > 0) {
+  // Wochentag und Stunde werden immer in Wiener Ortszeit gelesen, auch im Ausland.
+  const viennaClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Vienna",
+    weekday: "short",
+    hour: "2-digit",
+    hourCycle: "h23"
+  });
+
+  function updateLocationStatuses() {
+    const parts = viennaClock.formatToParts(new Date());
+    const weekday = parts.find((part) => part.type === "weekday").value;
+    const hour = Number(parts.find((part) => part.type === "hour").value);
+    // Beide Cafés öffnen am Wochenende eine Stunde später und schließen um 18 Uhr.
+    const openingHour = weekday === "Sat" || weekday === "Sun" ? 9 : 8;
+    const isOpen = hour >= openingHour && hour < 18;
+    const label = isOpen ? "Open now" : "Currently closed";
+
+    locationStatuses.forEach((status) => {
+      // Nur Änderungen ausgeben, damit Screenreader die Meldung nicht wiederholen.
+      if (status.textContent !== label) {
+        status.dataset.open = String(isOpen);
+        status.textContent = label;
+      }
+    });
+  }
+
+  updateLocationStatuses();
+  window.setInterval(updateLocationStatuses, 60_000);
+}

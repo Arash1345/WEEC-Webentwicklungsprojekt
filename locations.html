@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Locations at FOUR BEANS. Vienna.">
+  <meta name="description" content="Find FOUR BEANS. in Penzing and Leopoldstadt, Vienna. View opening hours, addresses and directions to both cafés.">
   <title>Locations | FOUR BEANS. Vienna</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -23,17 +23,77 @@
     </nav>
   </div>
 </header>
-<main class="wrap placeholder" id="main" tabindex="-1">
-  <p class="eyebrow">Page in development</p>
-  <h1>Locations</h1>
-  <p>This page will be added in a later project phase.</p>
-  <a class="button" href="index.html">Back to Home</a>
+<main class="locations-page" id="main" tabindex="-1">
+  <header class="wrap location-intro">
+    <p class="eyebrow">FIND YOUR FOUR BEANS.</p>
+    <h1>Two neighbourhoods. <em>One passion.</em></h1>
+    <p class="hero-subtitle">Find your favourite coffee spot in Vienna.</p>
+  </header>
+
+  <div class="location-list">
+    <div class="wrap">
+      <article class="location-detail" aria-labelledby="location-penzing">
+        <figure class="location-photo">
+          <img src="images/nisselgasse.webp" width="1800" height="649" alt="The Penzing café interior with a large mirror, plants and an espresso machine">
+        </figure>
+        <div class="location-info editorial-heading">
+          <div>
+            <h2 id="location-penzing">FOUR BEANS. <em>Penzing</em></h2>
+            <p class="location-status" data-location-status role="status"></p>
+          </div>
+          <address>Nisselgasse 16a<br>1140 Vienna, Austria</address>
+          <div class="location-hours">
+            <h3>Opening hours</h3>
+            <dl>
+              <div><dt>Monday – Friday</dt><dd><time datetime="08:00">08:00</time> – <time datetime="18:00">18:00</time></dd></div>
+              <div><dt>Saturday – Sunday</dt><dd><time datetime="09:00">09:00</time> – <time datetime="18:00">18:00</time></dd></div>
+            </dl>
+          </div>
+          <div class="actions">
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Nisselgasse%2016a%2C%201140%20Vienna%2C%20Austria" aria-label="Get directions to FOUR BEANS. Penzing">Get directions</a>
+            <a class="button button-outline" href="https://www.instagram.com/fourbeans.coffee/" target="_blank" rel="noopener noreferrer" aria-label="FOUR BEANS. Penzing on Instagram">Instagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="location-detail location-detail-reversed" aria-labelledby="location-leopoldstadt">
+        <figure class="location-photo">
+          <img src="images/leopoldstadt.webp" width="510" height="383" alt="The Leopoldstadt café counter with a pastry display and FOUR BEANS. wall sign" loading="lazy">
+        </figure>
+        <div class="location-info editorial-heading">
+          <div>
+            <h2 id="location-leopoldstadt">FOUR BEANS. <em>Leopoldstadt</em></h2>
+            <p class="location-status" data-location-status role="status"></p>
+          </div>
+          <address>Wolfgang-Schmälzl-Gasse 14<br>1020 Vienna, Austria</address>
+          <div class="location-hours">
+            <h3>Opening hours</h3>
+            <dl>
+              <div><dt>Monday – Friday</dt><dd><time datetime="08:00">08:00</time> – <time datetime="18:00">18:00</time></dd></div>
+              <div><dt>Saturday – Sunday</dt><dd><time datetime="09:00">09:00</time> – <time datetime="18:00">18:00</time></dd></div>
+            </dl>
+          </div>
+          <div class="actions">
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wolfgang-Schm%C3%A4lzl-Gasse%2014%2C%201020%20Vienna%2C%20Austria" aria-label="Get directions to FOUR BEANS. Leopoldstadt">Get directions</a>
+            <a class="button button-outline" href="https://www.instagram.com/fourbeans.leopoldstadt/" target="_blank" rel="noopener noreferrer" aria-label="FOUR BEANS. Leopoldstadt on Instagram">Instagram</a>
+          </div>
+        </div>
+      </article>
+      <p class="location-holiday-note">Opening hours may vary on public holidays.</p>
+    </div>
+  </div>
+
+  <section class="wrap event-strip" aria-labelledby="location-visit-title">
+    <h2 id="location-visit-title">See you <em>for coffee.</em></h2>
+    <a class="button" href="menu.html">Explore our menu</a>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a class="brand" href="index.html"><img src="images/logo.webp" width="242" height="52" alt="FOUR BEANS. home"></a>
     <p>Specialty coffee in Penzing &amp; Leopoldstadt, Vienna.</p>
-    <a href="https://www.instagram.com/fourbeans.leopoldstadt/">Instagram</a>
+    <a href="https://www.instagram.com/fourbeans.coffee/" target="_blank" rel="noopener noreferrer">Instagram Penzing</a>
+    <a href="https://www.instagram.com/fourbeans.leopoldstadt/" target="_blank" rel="noopener noreferrer">Instagram Leopoldstadt</a>
     <a href="#top" class="back-top" aria-label="Back to top">Back to top</a>
   </div>
 </footer>
